@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍔 Leo Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <button id="theme-toggle" class="theme-btn">🌙</button>
+        <h1>🍔 Leo Delivery</h1>
+    </header>
+
+    <div class="container">
+        <!-- Cardápio -->
+        <div class="card">
+            <h2>🍔 Cardápio</h2>
+            <div id="menu-items"></div>
+        </div>
+
+        <!-- Fazer Pedido -->
+        <div class="card">
+            <h2>Fazer Pedido</h2>
+            <input type="text" id="customer-name" placeholder="Nome do Cliente" required>
+            <textarea id="order-text" rows="4" placeholder="Descreva seu pedido aqui..."></textarea>
+
+            <div class="total-container">
+                <strong>Total do Pedido: </strong>
+                <span id="total-value" class="valor-verde">R$ 0,00</span>
+            </div>
+
+            <div class="troco-container">
+                <label><strong>Valor Pago (R$):</strong></label>
+                <input type="number" id="valor-pago" placeholder="0,00" step="0.01" min="0" oninput="calcularTroco()">
+                
+                <strong>Troco: </strong>
+                <span id="troco-value" class="valor-verde">R$ 0,00</span>
+            </div>
+
+            <button onclick="enviarPedido()">Enviar Pedido</button>
+        </div>
+
+        <!-- Pedidos Recebidos -->
+        <div class="card">
+            <h2>📋 Pedidos Recebidos</h2>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filtrarPedidos('todos')">Todos</button>
+                <button class="filter-btn" onclick="filtrarPedidos('pendente')">⏳ Pendente</button>
+                <button class="filter-btn" onclick="filtrarPedidos('preparo')">🔥 Em Preparo</button>
+                <button class="filter-btn" onclick="filtrarPedidos('entregue')">✅ Entregue</button>
+            </div>
+            <div id="orders-list">
+                <div class="empty">Nenhum pedido ainda...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
